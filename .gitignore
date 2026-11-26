@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.mcp.json
+*.pem
+*.key
+service-account*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated Synthetic Data (regenerated via `make generate`)
+data/generated/
+data/borderless_lakehouse/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/.terraform.lock.hcl
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.mp4
+*.wav

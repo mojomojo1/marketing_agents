@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "bigquery-managed": {
+      "type": "http",
+      "url": "https://bigquery.googleapis.com/mcp",
+      "headers": {
+        "x-goog-user-project": "${PROJECT_ID}"
+      }
+    },
+    "gcs-managed": {
+      "type": "http",
+      "url": "https://storage.googleapis.com/storage/mcp",
+      "headers": {
+        "x-goog-user-project": "${PROJECT_ID}"
+      }
+    }
+  }
+}

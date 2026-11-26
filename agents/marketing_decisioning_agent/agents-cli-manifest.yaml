@@ -1,0 +1,11 @@
+name: marketing-decisioning-agent
+template: adk_base
+runtime: cloud_run
+entrypoint: app.agent:app
+mcp_servers:
+  - name: bigquery-managed
+    url: https://bigquery.googleapis.com/mcp
+  - name: gcs-managed
+    url: https://storage.googleapis.com/storage/mcp
+observability:
+  bigquery_agent_analytics: true

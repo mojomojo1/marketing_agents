@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: Customer Orbit & TabFM Uplift Lookup API
+  version: 1.0.0
+  description: Real-time BigQuery/TabFM propensity and charter seat load-factor lookup for Conversational Agents.
+servers:
+  - url: https://marketing-decisioning-agent-example.run.app
+paths:
+  /v1/customer-orbit-score:
+    post:
+      operationId: getCustomerOrbitAndUpliftScore
+      summary: Returns 14-day Customer Orbit tier, TabFM booking propensity, and corridor seat capacity.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customer_id, destination_id]
+              properties:
+                customer_id:
+                  type: string
+                  example: AUR-CUST-00042
+                destination_id:
+                  type: string
+                  example: DEST-HER
+      responses:
+        "200":
+          description: Orbit tier and margin-safe offer policy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orbit_tier:
+                    type: string
+                    enum: [HIGH_ORBIT, MID_ORBIT, LOW_ORBIT_NET_NEW]
+                  tabfm_booking_probability:
+                    type: number
+                  charter_load_factor:
+                    type: number
+                  recommended_incentive_policy:
+                    type: string
